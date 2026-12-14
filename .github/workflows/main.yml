@@ -1,121 +1,43 @@
-import yfinance as yf
-from datetime import datetime
+# .github/workflows/main.yml — A档：恢复正确的定时任务
+# 每天北京时间 08:30 运行（UTC 00:30），拉取全球市场数据并更新 index.html + 历史 JSON。
+# 注意：2026-02-11 该文件曾被 Python 脚本误覆盖，导致仓库 0 个 workflow；
+# 本文件是重写的 YAML，不要再把 .py 内容粘贴进来。
 
-def get_market_data():
-    symbols = {
-        '^GSPC': '标普500',
-        '^IXIC': '纳斯达克',
-        'BTC-USD': '比特币',
-        'NVDA': '英伟达',
-        'TSLA': '特斯拉',
-        'AAPL': '苹果',
-        'GC=F': '黄金期货'
-    }
-    
-    report_items = []
-    for sym, name in symbols.items():
-        try:
-            ticker = yf.Ticker(sym)
-            hist = ticker.history(period='2d')
-            if len(hist) < 2: continue
-            
-            prev_close = hist['Close'].iloc[-2]
-            curr_close = hist['Close'].iloc[-1]
-            change_pct = ((curr_close - prev_close) / prev_close) * 100
-            
-            # 抓取相关新闻
-            news_text = ""
-            if abs(change_pct) > 1: # 只要波动超过1%就抓新闻
-                raw_news = ticker.news[:2] # 取最新的2条新闻
-                for n in raw_news:
-                    news_text += f"• {n['title']}<br/>"
-            
-            status = "🚀" if change_pct > 2 else "🔻" if change_pct < -2 else "盘整"
-            
-            report_items.append({
-                'name': name,
-                'price': round(curr_close, 2),
-                'change': round(change_pct, 2),
-                'status': status,
-                'news': news_text
-            })
-        except:
-            continue
-            
-    return report_items
+name: Daily Finance Update
 
-def generate_html(items):
-    now = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-    
-    # 异动展示区
-    movers_html = ""
-    for i in items:
-        if abs(i['change']) >= 2: # 异动阈值设定为2%
-            color = "text-green-400" if i['change'] > 0 else "text-red-400"
-            border = "border-green-500" if i['change'] > 0 else "border-red-500"
-            movers_html += f"""
-            <div class="p-4 bg-gray-800 rounded-xl mb-4 border-l-4 {border}">
-                <div class="flex justify-between items-center mb-2">
-                    <span class="text-xl font-bold text-white">{i['name']}</span>
-                    <span class="{color} font-bold">{i['change']}% {i['status']}</span>
-                </div>
-                <p class="text-gray-400 text-sm leading-relaxed">
-                    {i['news'] if i['news'] else "• 暂无突发新闻事件报告"}
-                </p>
-            </div>
-            """
+on:
+  schedule:
+    - cron: "30 0 * * *" # 每天 08:30 北京时间
+  workflow_dispatch: # 允许在 Actions 页手动触发一次验证
 
-    # 核心数据网格
-    grid_html = "".join([
-        f'<div class="bg-gray-800 p-3 rounded-lg border border-gray-700">'
-        f'<div class="text-gray-400 text-xs">{i["name"]}</div>'
-        f'<div class="text-white font-bold">${i["price"]}</div>'
-        f'<div class="{"text-green-400" if i["change"]>0 else "text-red-400"} text-xs">{i["change"]}%</div>'
-        f'</div>' for i in items
-    ])
+permissions:
+  contents: write
 
-    html_template = f"""
-    <!DOCTYPE html>
-    <html lang="zh">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>AI 金融早报</title>
-        <script src="https://cdn.tailwindcss.com"></script>
-        <style>body {{ background-color: #111827; }}</style>
-    </head>
-    <body class="p-4 text-gray-200 font-sans">
-        <div class="max-w-md mx-auto">
-            <header class="mb-8 mt-4">
-                <h1 class="text-3xl font-black text-white italic">FINANCE <span class="text-yellow-500">AI</span></h1>
-                <p class="text-gray-500 text-xs uppercase tracking-widest">Last Update: {now}</p>
-            </header>
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-            <section class="mb-8">
-                <h2 class="text-sm font-bold text-gray-400 mb-4 uppercase tracking-widest flex items-center">
-                    <span class="w-2 h-2 bg-yellow-500 rounded-full mr-2"></span> 异动事件解析
-                </h2>
-                {movers_html if movers_html else '<p class="text-gray-600 italic">今日市场暂无剧烈异动</p>'}
-            </section>
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
-            <section>
-                <h2 class="text-sm font-bold text-gray-400 mb-4 uppercase tracking-widest">市场行情概览</h2>
-                <div class="grid grid-cols-2 gap-3">
-                    {grid_html}
-                </div>
-            </section>
+      - name: Install dependencies
+        run: pip install -r requirements.txt
 
-            <footer class="mt-12 mb-8 text-center text-gray-600 text-xs">
-                数据来源: Yahoo Finance API<br/>由 AI Agent 自动驱动生成
-            </footer>
-        </div>
-    </body>
-    </html>
-    """
-    
-    with open("index.html", "w", encoding="utf-8") as f:
-        f.write(html_template)
+      - name: Run unit tests
+        run: python -m unittest test_update_report.py -v
 
-if __name__ == "__main__":
-    data = get_market_data()
-    generate_html(data)
+      - name: Update report
+        run: python update_report.py
+
+      - name: Commit updated report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html data/
+          git diff --cached --quiet || git commit -m "chore: daily finance update $(date -u +%Y-%m-%d)"
+          git push
