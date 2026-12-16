@@ -1,0 +1,62 @@
+{
+  "generated_at": "2026-12-16 11:52 UTC",
+  "items": [
+    {
+      "symbol": "^GSPC",
+      "name": "标普500",
+      "price": NaN,
+      "change_pct": NaN,
+      "mover": false
+    },
+    {
+      "symbol": "^IXIC",
+      "name": "纳斯达克",
+      "price": NaN,
+      "change_pct": NaN,
+      "mover": false
+    },
+    {
+      "symbol": "BTC-USD",
+      "name": "比特币",
+      "price": 43917.43,
+      "change_pct": -0.72,
+      "mover": false
+    },
+    {
+      "symbol": "ETH-USD",
+      "name": "以太坊",
+      "price": 1374.28,
+      "change_pct": -0.38,
+      "mover": false
+    },
+    {
+      "symbol": "NVDA",
+      "name": "英伟达",
+      "price": NaN,
+      "change_pct": NaN,
+      "mover": false
+    },
+    {
+      "symbol": "TSLA",
+      "name": "特斯拉",
+      "price": NaN,
+      "change_pct": NaN,
+      "mover": false
+    },
+    {
+      "symbol": "AAPL",
+      "name": "苹果",
+      "price": NaN,
+      "change_pct": NaN,
+      "mover": false
+    },
+    {
+      "symbol": "GC=F",
+      "name": "黄金期货",
+      "price": 3679.8,
+      "change_pct": -1.56,
+      "mover": false
+    }
+  ],
+  "failures": []
+}
