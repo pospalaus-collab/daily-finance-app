@@ -1,0 +1,59 @@
+{
+  "generated_at": "2026-12-17 06:24 UTC",
+  "items": [
+    {
+      "symbol": "^GSPC",
+      "name": "标普500",
+      "price": 6974.08,
+      "change_pct": 1.17,
+      "mover": false
+    },
+    {
+      "symbol": "^IXIC",
+      "name": "纳斯达克",
+      "price": 23448.5,
+      "change_pct": 1.48,
+      "mover": false
+    },
+    {
+      "symbol": "NVDA",
+      "name": "英伟达",
+      "price": 123.28,
+      "change_pct": 3.41,
+      "mover": true
+    },
+    {
+      "symbol": "TSLA",
+      "name": "特斯拉",
+      "price": 363.56,
+      "change_pct": -0.72,
+      "mover": false
+    },
+    {
+      "symbol": "AAPL",
+      "name": "苹果",
+      "price": 326.57,
+      "change_pct": -0.34,
+      "mover": false
+    },
+    {
+      "symbol": "GC=F",
+      "name": "黄金期货",
+      "price": 3700.7,
+      "change_pct": 1.7,
+      "mover": false
+    }
+  ],
+  "failures": [
+    {
+      "symbol": "BTC-USD",
+      "name": "比特币",
+      "error": "BTC-USD failed after 3 attempts"
+    },
+    {
+      "symbol": "ETH-USD",
+      "name": "以太坊",
+      "error": "ETH-USD failed after 3 attempts"
+    }
+  ]
+}
