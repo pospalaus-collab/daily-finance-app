@@ -1,0 +1,61 @@
+{
+  "generated_at": "2027-01-01 07:28 UTC",
+  "items": [
+    {
+      "symbol": "^GSPC",
+      "name": "标普500",
+      "price": 7265.61,
+      "change_pct": -0.9,
+      "mover": false
+    },
+    {
+      "symbol": "^IXIC",
+      "name": "纳斯达克",
+      "price": 24493.17,
+      "change_pct": -0.96,
+      "mover": false
+    },
+    {
+      "symbol": "BTC-USD",
+      "name": "比特币",
+      "price": 49251.46,
+      "change_pct": -0.15,
+      "mover": false
+    },
+    {
+      "symbol": "ETH-USD",
+      "name": "以太坊",
+      "price": 1596.24,
+      "change_pct": -0.09,
+      "mover": false
+    },
+    {
+      "symbol": "NVDA",
+      "name": "英伟达",
+      "price": 134.85,
+      "change_pct": -1.33,
+      "mover": false
+    },
+    {
+      "symbol": "TSLA",
+      "name": "特斯拉",
+      "price": 389.99,
+      "change_pct": 0.63,
+      "mover": false
+    },
+    {
+      "symbol": "AAPL",
+      "name": "苹果",
+      "price": 337.33,
+      "change_pct": -0.78,
+      "mover": false
+    }
+  ],
+  "failures": [
+    {
+      "symbol": "GC=F",
+      "name": "黄金期货",
+      "error": "GC=F failed after 3 attempts"
+    }
+  ]
+}
